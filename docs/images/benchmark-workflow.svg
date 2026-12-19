@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="benchmark-title benchmark-desc">
+  <title id="benchmark-title">Benchmarkları nasıl çalıştırdım?</title>
+  <desc id="benchmark-desc">Eğitimde görülmeyen test görevleri üç şekilde değerlendirilir. Offline sıralama: doğru geçmişte 54 araç BM25, e5 ve CatBoost ile sıralanır; Recall@k, MRR ve Top-1 ölçülür. Tek adımlık LLM karşılaştırması: doğru geçmiş ve tam katalogla Haiku ve Qwen'in araç ve argüman doğruluğu ölçülür. Uçtan uca: aynı 20 test görevi farklı katalog politikalarıyla agent döngüsünde çözülür; başarı, token, süre, API maliyeti ve lokalde tahmini GPU enerjisi raporlanır. Büyük offline koşu 100, küçük tek-adım koşu 40 karar noktası içerir.</desc>
+  <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#9baac0" stroke-width="2" stroke-linejoin="round"/></marker></defs>
+  <rect width="1200" height="850" rx="24" fill="#f5f7fb"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="40" y="43" font-size="15" font-weight="700" fill="#245ad7" text-anchor="start">03 / BENCHMARK DÜZENİ</text>
+    <text x="40" y="89" font-size="32" font-weight="700" fill="#172b4d" text-anchor="start">Benchmarkları nasıl çalıştırdım?</text>
+    <text x="40" y="123" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Sıralama kalitesi, tek adımlık karar ve tüm görevin başarısı ayrı ayrı ölçülür.</text>
+    <rect x="40" y="151" width="1120" height="68" rx="16" fill="#eef4ff" stroke="#d9e1ed"/>
+    <text x="600" y="194" font-size="24" font-weight="700" fill="#245ad7" text-anchor="middle">Test görevleri  ·  Eğitimde görülmeyen şablon aileleri</text>
+    <path d="M600 219 V242 H215 V267" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M600 242 V267" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M600 242 H985 V267" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="40" y="270" width="350" height="397" rx="16" fill="#fff" stroke="#d9e1ed"/>
+    <rect x="40" y="270" width="350" height="91" rx="16" fill="#e9f8f7" stroke="#d9e1ed"/>
+    <text x="62" y="309" font-size="26" font-weight="700" fill="#087f8c" text-anchor="start">Offline sıralama</text>
+    <text x="62" y="339" font-size="19" font-weight="400" fill="#52647b" text-anchor="start">Büyük koşu: 100 karar noktası</text>
+    <rect x="425" y="270" width="350" height="397" rx="16" fill="#fff" stroke="#d9e1ed"/>
+    <rect x="425" y="270" width="350" height="91" rx="16" fill="#eef4ff" stroke="#d9e1ed"/>
+    <text x="447" y="309" font-size="26" font-weight="700" fill="#245ad7" text-anchor="start">Tek adımlık LLM</text>
+    <text x="447" y="339" font-size="19" font-weight="400" fill="#52647b" text-anchor="start">Küçük koşu: 40 karar noktası</text>
+    <rect x="810" y="270" width="350" height="397" rx="16" fill="#fff" stroke="#d9e1ed"/>
+    <rect x="810" y="270" width="350" height="91" rx="16" fill="#f3edff" stroke="#d9e1ed"/>
+    <text x="832" y="309" font-size="26" font-weight="700" fill="#7044c6" text-anchor="start">Uçtan uca agent</text>
+    <text x="832" y="339" font-size="19" font-weight="400" fill="#52647b" text-anchor="start">Küçük koşu: 20 test görevi</text>
+    <text x="62" y="400" font-size="21" font-weight="600" fill="#172b4d" text-anchor="start">Doğru geçmiş + 54 aday</text>
+    <path d="M215 416 V442" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="62" y="473" font-size="21" font-weight="600" fill="#172b4d" text-anchor="start">BM25 / e5 / CatBoost</text>
+    <path d="M215 490 V516" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="62" y="547" font-size="21" font-weight="600" fill="#172b4d" text-anchor="start">Doğru araç kaçıncı sırada?</text>
+    <rect x="58" y="581" width="314" height="65" rx="10" fill="#e9f8f7" stroke="#e9f8f7"/>
+    <text x="215" y="608" font-size="20" font-weight="600" fill="#087f8c" text-anchor="middle">Recall@k · MRR · Top-1</text>
+    <text x="215" y="634" font-size="18" font-weight="400" fill="#087f8c" text-anchor="middle">+ sıralayıcı gecikmesi</text>
+    <text x="447" y="400" font-size="21" font-weight="600" fill="#172b4d" text-anchor="start">Doğru geçmiş + 54 araç</text>
+    <path d="M600 416 V442" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="447" y="473" font-size="21" font-weight="600" fill="#172b4d" text-anchor="start">Haiku / Qwen</text>
+    <text x="447" y="502" font-size="19" font-weight="400" fill="#52647b" text-anchor="start">JSON ve native tool calling</text>
+    <path d="M600 516 V539" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="447" y="565" font-size="21" font-weight="600" fill="#172b4d" text-anchor="start">Bir araç + argüman kararı</text>
+    <rect x="443" y="581" width="314" height="65" rx="10" fill="#eef4ff" stroke="#eef4ff"/>
+    <text x="600" y="608" font-size="20" font-weight="600" fill="#245ad7" text-anchor="middle">Araç / eylem doğruluğu</text>
+    <text x="600" y="634" font-size="18" font-weight="400" fill="#245ad7" text-anchor="middle">Gecikme · token · API maliyeti</text>
+    <text x="832" y="400" font-size="21" font-weight="600" fill="#172b4d" text-anchor="start">Katalog politikasını seç</text>
+    <text x="832" y="431" font-size="19" font-weight="400" fill="#52647b" text-anchor="start">A: tam · B: BM25 · C: e5</text>
+    <text x="832" y="459" font-size="19" font-weight="400" fill="#52647b" text-anchor="start">D: top-9 · E: adaptif · F: top-1*</text>
+    <path d="M985 475 V499" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="832" y="530" font-size="21" font-weight="600" fill="#172b4d" text-anchor="start">LLM → araç → yeni adım</text>
+    <text x="832" y="558" font-size="19" font-weight="400" fill="#52647b" text-anchor="start">Agent kendi geçmişiyle ilerler.</text>
+    <rect x="828" y="581" width="314" height="65" rx="10" fill="#f3edff" stroke="#f3edff"/>
+    <text x="985" y="608" font-size="19" font-weight="600" fill="#7044c6" text-anchor="middle">Başarı · token · süre · maliyet</text>
+    <text x="985" y="634" font-size="18" font-weight="400" fill="#7044c6" text-anchor="middle">Lokalde: tahmini GPU enerjisi</text>
+    <path d="M215 667 V691 H600 V710" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M600 667 V710" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M985 667 V691 H600" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="40" y="712" width="1120" height="59" rx="16" fill="#172b4d" stroke="#172b4d"/>
+    <text x="600" y="749" font-size="22" font-weight="500" fill="#fff" text-anchor="middle">Ham kayıtlar  →  summary.json  →  karşılaştırma tabloları / report.md</text>
+    <text x="40" y="805" font-size="18" font-weight="400" fill="#52647b" text-anchor="start">* D/E/F: CatBoost. F düşük güvende tam kataloğa döner. JSON ve native sonuçları kendi içinde karşılaştırılır.</text>
+    <text x="40" y="832" font-size="18" font-weight="400" fill="#52647b" text-anchor="start">Caching: API tam katalog kolunda. Lokal deneyler seçili kolları kullanır; lokal prefix caching ölçülmedi.</text>
+  </g>
+</svg>

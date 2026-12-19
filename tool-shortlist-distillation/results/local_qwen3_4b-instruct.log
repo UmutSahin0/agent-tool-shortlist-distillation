@@ -1,0 +1,22 @@
+[14:42:56] loading embedder intfloat/multilingual-e5-small (CPU)
+[14:43:14] local LLM qwen3:4b-instruct: offline chooser + arms ['A_full', 'A_native', 'D_cb_top9[llm]', 'E_cb_adaptive[llm]', 'D_cb_top9_native[llm]'] on 20 test tasks
+[14:45:03]   LLM offline (json): tool top-1 0.850, action acc 0.750, p50 2573 ms, $0.0000
+[14:49:17]   LLM offline (native): tool top-1 0.875, action acc 0.775, p50 5586 ms, $0.0000
+[14:51:13]   warm-up done (3 tasks)
+[15:08:39]   arm A_full: 8/20 success (1045s)
+[15:08:39]   warm-up done (0 tasks)
+[15:16:40]   arm A_native: 12/20 success (481s)
+[15:16:40]   warm-up done (0 tasks)
+[15:22:24]   arm D_cb_top9[llm]: 13/20 success (344s)
+[15:22:24]   warm-up done (0 tasks)
+[15:26:30]   arm E_cb_adaptive[llm]: 12/20 success (246s)
+[15:26:30]   warm-up done (0 tasks)
+[15:29:00]   arm D_cb_top9_native[llm]: 14/20 success (150s)
+[15:29:00]   ollama ps: qwen3:4b-instruct    0edcdef34593    3.9 GB    100% GPU     8192       llamacpp    4 minutes from now
+[15:29:00]   llm_json[full catalog]: tool 0.850 action 0.750 parse_fail 0.000 p50 2573 ms
+[15:29:00]   llm_native[full catalog]: tool 0.875 action 0.775 parse_fail 0.000 p50 5586 ms
+[15:29:00]   A_full: success 0.40 steps 5.55 in_tok/call 4480 llm p50/p95 8105/11902 ms task 52.25s parse_err 0.00 peakVRAM 4478.0 MiB (+290.0) util 75% E/task 0.478 Wh
+[15:29:00]   A_native: success 0.60 steps 2.20 in_tok/call 4945 llm p50/p95 6430/15273 ms task 24.06s parse_err 0.00 peakVRAM 4253.0 MiB (+82.0) util 71% E/task 0.188 Wh
+[15:29:00]   D_cb_top9[llm]: success 0.65 steps 3.10 in_tok/call 927 llm p50/p95 2806/8951 ms task 17.19s parse_err 0.00 peakVRAM 4470.0 MiB (+292.0) util 49% E/task 0.141 Wh
+[15:29:00]   E_cb_adaptive[llm]: success 0.60 steps 3.55 in_tok/call 1974 llm p50/p95 2690/3613 ms task 12.29s parse_err 0.00 peakVRAM 4429.0 MiB (+1.0) util 21% E/task 0.115 Wh
+[15:29:00]   D_cb_top9_native[llm]: success 0.70 steps 1.85 in_tok/call 1006 llm p50/p95 2561/3023 ms task 7.49s parse_err 0.00 peakVRAM 4413.0 MiB (+0.0) util 17% E/task 0.066 Wh

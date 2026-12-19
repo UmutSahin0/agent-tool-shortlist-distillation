@@ -1,0 +1,22 @@
+[14:23:56] loading embedder intfloat/multilingual-e5-small (CPU)
+[14:24:31] local LLM qwen3:1.7b: offline chooser + arms ['A_full', 'A_native', 'D_cb_top9[llm]', 'E_cb_adaptive[llm]', 'D_cb_top9_native[llm]'] on 20 test tasks
+[14:26:12]   LLM offline (json): tool top-1 0.700, action acc 0.575, p50 2416 ms, $0.0000
+[14:27:48]   LLM offline (native): tool top-1 0.775, action acc 0.650, p50 2355 ms, $0.0000
+[14:28:31]   warm-up done (3 tasks)
+[14:31:41]   arm A_full: 9/20 success (189s)
+[14:31:41]   warm-up done (0 tasks)
+[14:33:34]   arm A_native: 6/20 success (113s)
+[14:33:34]   warm-up done (0 tasks)
+[14:36:46]   arm D_cb_top9[llm]: 10/20 success (192s)
+[14:36:46]   warm-up done (0 tasks)
+[14:40:31]   arm E_cb_adaptive[llm]: 10/20 success (225s)
+[14:40:31]   warm-up done (0 tasks)
+[14:42:50]   arm D_cb_top9_native[llm]: 10/20 success (139s)
+[14:42:50]   ollama ps: qwen3:1.7b    8f68893c685c    2.2 GB    100% GPU     8192       llamacpp    4 minutes from now
+[14:42:50]   llm_json[full catalog]: tool 0.700 action 0.575 parse_fail 0.000 p50 2416 ms
+[14:42:50]   llm_native[full catalog]: tool 0.775 action 0.650 parse_fail 0.000 p50 2355 ms
+[14:42:50]   A_full: success 0.45 steps 3.20 in_tok/call 4469 llm p50/p95 2319/2516 ms task 9.47s parse_err 0.00 peakVRAM 3030.0 MiB (+78.0) util 9% E/task 0.076 Wh
+[14:42:50]   A_native: success 0.30 steps 1.40 in_tok/call 3651 llm p50/p95 2310/2662 ms task 5.66s parse_err 0.00 peakVRAM 3001.0 MiB (+35.0) util 9% E/task 0.035 Wh
+[14:42:50]   D_cb_top9[llm]: success 0.50 steps 3.25 in_tok/call 963 llm p50/p95 2367/2598 ms task 9.61s parse_err 0.00 peakVRAM 3571.0 MiB (+570.0) util 16% E/task 0.070 Wh
+[14:42:50]   E_cb_adaptive[llm]: success 0.50 steps 3.80 in_tok/call 1948 llm p50/p95 2374/2881 ms task 11.22s parse_err 0.00 peakVRAM 3540.0 MiB (+414.0) util 15% E/task 0.081 Wh
+[14:42:50]   D_cb_top9_native[llm]: success 0.50 steps 1.85 in_tok/call 809 llm p50/p95 2293/2491 ms task 6.96s parse_err 0.05 peakVRAM 3103.0 MiB (+0.0) util 8% E/task 0.040 Wh

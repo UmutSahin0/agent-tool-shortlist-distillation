@@ -1,0 +1,21 @@
+[13:55:12] loading embedder intfloat/multilingual-e5-small (CPU)
+[13:55:24] local LLM qwen3:4b: offline chooser + arms ['A_full', 'A_native', 'D_cb_top9[llm]', 'E_cb_adaptive[llm]', 'D_cb_top9_native[llm]'] on 20 test tasks
+[14:01:52]   LLM offline (json): tool top-1 0.075, action acc 0.075, p50 4876 ms, $0.0000
+[14:05:31]   LLM offline (native): tool top-1 0.175, action acc 0.175, p50 4604 ms, $0.0000
+[14:06:13]   warm-up done (3 tasks)
+[14:09:40]   arm A_full: 0/20 success (208s)
+[14:09:40]   warm-up done (0 tasks)
+[14:11:34]   arm A_native: 3/20 success (114s)
+[14:11:34]   warm-up done (0 tasks)
+[14:14:40]   arm D_cb_top9[llm]: 1/20 success (186s)
+[14:14:41]   warm-up done (0 tasks)
+[14:17:56]   arm E_cb_adaptive[llm]: 0/20 success (195s)
+[14:17:56]   warm-up done (0 tasks)
+[14:19:49]   arm D_cb_top9_native[llm]: 1/20 success (113s)
+[14:19:49]   llm_json[full catalog]: tool 0.075 action 0.075 parse_fail 0.925 p50 4876 ms
+[14:19:49]   llm_native[full catalog]: tool 0.175 action 0.175 parse_fail 0.075 p50 4604 ms
+[14:19:49]   A_full: success 0.00 steps 0.15 in_tok/call 4425 llm p50/p95 4651/4710 ms task 10.37s parse_err 0.96 peakVRAM 4476.0 MiB (+0.0) util 49% E/task 0.291 Wh
+[14:19:49]   A_native: success 0.15 steps 0.15 in_tok/call 3595 llm p50/p95 4561/4680 ms task 5.69s parse_err 0.09 peakVRAM 4476.0 MiB (+0.0) util 47% E/task 0.128 Wh
+[14:19:49]   D_cb_top9[llm]: success 0.05 steps 0.15 in_tok/call 894 llm p50/p95 4366/4558 ms task 9.31s parse_err 0.87 peakVRAM 4476.0 MiB (+0.0) util 43% E/task 0.196 Wh
+[14:19:49]   E_cb_adaptive[llm]: success 0.00 steps 0.10 in_tok/call 750 llm p50/p95 4343/4538 ms task 9.75s parse_err 1.00 peakVRAM 4476.0 MiB (+0.0) util 42% E/task 0.199 Wh
+[14:19:49]   D_cb_top9_native[llm]: success 0.05 steps 0.10 in_tok/call 734 llm p50/p95 4378/4533 ms task 5.65s parse_err 0.18 peakVRAM 4476.0 MiB (+0.0) util 45% E/task 0.120 Wh

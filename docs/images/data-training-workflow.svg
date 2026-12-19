@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="970" viewBox="0 0 1200 970" role="img" aria-labelledby="training-title training-desc">
+  <title id="training-title">Veriyi nasıl hazırlayıp modele öğrettim?</title>
+  <desc id="training-desc">54 araçlı deterministik simülatörde 60 şablon ailesinden 300 görev üretilir. Aile bazında train 200, validation 50, test 50 ayrılır. Küçük koşuda 60 train görevinin 55 başarılı Haiku izi, büyük oracle koşusunda 200 görevin doğru dizileri kullanılır. Bu iki kaynak ayrı eğitim kümeleri ve ayrı modellerdir. Her karar ve aday araç için 26 özellik ve ikili etiket üretilir; CatBoost eğitilir. Kalibrasyon ve politika eşikleri yalnızca validation üzerinde seçilir. Test yalnızca benchmark içindir.</desc>
+  <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#9baac0" stroke-width="2" stroke-linejoin="round"/></marker></defs>
+  <rect width="1200" height="970" rx="24" fill="#f5f7fb"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="40" y="43" font-size="15" font-weight="700" fill="#245ad7" text-anchor="start">02 / VERİ HAZIRLAMA VE EĞİTİM</text>
+    <text x="40" y="89" font-size="32" font-weight="700" fill="#172b4d" text-anchor="start">Veriyi nasıl hazırlayıp modele öğrettim?</text>
+    <text x="40" y="123" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Başarılı agent davranışı, aday araç başına etiketli bir eğitim satırına dönüşür.</text>
+    <rect x="40" y="150" width="480" height="122" rx="16" fill="#eef4ff" stroke="#d9e1ed"/>
+    <rect x="58" y="169" width="5" height="26" rx="2" fill="#245ad7" stroke="#245ad7"/>
+    <text x="76" y="191" font-size="24" font-weight="700" fill="#245ad7" text-anchor="start">Görev üretimi</text>
+    <text x="62" y="228" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">54 araç · 10 domain · 60 şablon ailesi</text>
+    <text x="62" y="257" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">300 görev: talimat + başlangıç + doğru dizi</text>
+    <path d="M520 211 H568" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="570" y="150" width="590" height="122" rx="16" fill="#e9f8f7" stroke="#d9e1ed"/>
+    <rect x="588" y="169" width="5" height="26" rx="2" fill="#087f8c" stroke="#087f8c"/>
+    <text x="606" y="191" font-size="24" font-weight="700" fill="#087f8c" text-anchor="start">Şablon ailesine göre ayır</text>
+    <text x="592" y="228" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Train: 200 · Validation: 50 · Test: 50</text>
+    <text x="592" y="257" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Aynı şablon ailesi farklı kümelere geçmez.</text>
+    <path d="M730 272 V288 H420 V312" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M1000 272 V312" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M1160 211 H1180 V508 H1162" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="40" y="314" width="760" height="70" rx="16" fill="#eef4ff" stroke="#d9e1ed"/>
+    <text x="64" y="357" font-size="23" font-weight="700" fill="#245ad7" text-anchor="start">TRAIN  /  İki kaynak, iki ayrı eğitim kümesi ve model</text>
+    <rect x="840" y="314" width="320" height="105" rx="16" fill="#e9f8f7" stroke="#d9e1ed"/>
+    <rect x="858" y="333" width="5" height="26" rx="2" fill="#087f8c" stroke="#087f8c"/>
+    <text x="876" y="355" font-size="22" font-weight="700" fill="#087f8c" text-anchor="start">VALIDATION · 50</text>
+    <text x="862" y="392" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Kalibrasyon ve eşikler</text>
+    <path d="M420 384 V400 H220 V430" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M420 400 H620 V430" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="40" y="432" width="360" height="140" rx="16" fill="#eef4ff" stroke="#d9e1ed"/>
+    <rect x="58" y="451" width="5" height="26" rx="2" fill="#245ad7" stroke="#245ad7"/>
+    <text x="76" y="473" font-size="23" font-weight="700" fill="#245ad7" text-anchor="start">Başarılı LLM izleri</text>
+    <text x="62" y="510" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Claude Haiku 5.5 + 54 araç</text>
+    <text x="62" y="539" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Küçük koşu: 60 görev</text>
+    <text x="62" y="568" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">55 başarılı iz eğitime girer.</text>
+    <rect x="440" y="432" width="360" height="140" rx="16" fill="#f3edff" stroke="#d9e1ed"/>
+    <rect x="458" y="451" width="5" height="26" rx="2" fill="#7044c6" stroke="#7044c6"/>
+    <text x="476" y="473" font-size="23" font-weight="700" fill="#7044c6" text-anchor="start">Oracle dizileri</text>
+    <text x="462" y="510" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Görevlerin doğru araç dizisi</text>
+    <text x="462" y="539" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Büyük koşu: 200 train görevi</text>
+    <text x="462" y="568" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Ayrı bir referans model</text>
+    <rect x="840" y="448" width="320" height="124" rx="16" fill="#fff6e5" stroke="#d9e1ed"/>
+    <rect x="858" y="467" width="5" height="26" rx="2" fill="#9c5c0b" stroke="#9c5c0b"/>
+    <text x="876" y="489" font-size="22" font-weight="700" fill="#9c5c0b" text-anchor="start">TEST · 50</text>
+    <text x="862" y="526" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Yalnızca benchmark</text>
+    <text x="862" y="555" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Eğitime / ayara girmez.</text>
+    <path d="M220 572 V599 H420 V630" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M620 572 V599 H420" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="40" y="632" width="760" height="132" rx="16" fill="#e9f8f7" stroke="#d9e1ed"/>
+    <rect x="58" y="651" width="5" height="26" rx="2" fill="#087f8c" stroke="#087f8c"/>
+    <text x="76" y="673" font-size="23" font-weight="700" fill="#087f8c" text-anchor="start">Her karar noktası × aday araç = bir satır</text>
+    <text x="62" y="710" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">26 özellik: talimat + geçmiş + o ana kadar elde edilen bilgiler</text>
+    <text x="62" y="739" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Pozitif: izdeki araç · Negatif: domain + BM25/e5 + rastgele araçlar</text>
+    <path d="M220 764 V806" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M400 859 H438" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="40" y="808" width="360" height="104" rx="16" fill="#f3edff" stroke="#d9e1ed"/>
+    <rect x="58" y="827" width="5" height="26" rx="2" fill="#7044c6" stroke="#7044c6"/>
+    <text x="76" y="849" font-size="23" font-weight="700" fill="#7044c6" text-anchor="start">CatBoost eğitimi</text>
+    <text x="62" y="886" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Aile gruplu CV + model.fit</text>
+    <rect x="440" y="808" width="360" height="104" rx="16" fill="#e9f8f7" stroke="#d9e1ed"/>
+    <rect x="458" y="827" width="5" height="26" rx="2" fill="#087f8c" stroke="#087f8c"/>
+    <text x="476" y="849" font-size="22" font-weight="700" fill="#087f8c" text-anchor="start">Kalibrasyon + politika</text>
+    <text x="462" y="886" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Isotonic / sigmoid · k / fallback</text>
+    <path d="M840 366 H820 V859 H802" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="840" y="642" font-size="19" font-weight="400" fill="#52647b" text-anchor="start">Test görevleri bekletilir;</text>
+    <text x="840" y="670" font-size="19" font-weight="400" fill="#52647b" text-anchor="start">aşağıdaki benchmarklarda</text>
+    <text x="840" y="698" font-size="19" font-weight="400" fill="#52647b" text-anchor="start">kullanılır.</text>
+    <text x="40" y="946" font-size="19" font-weight="400" fill="#52647b" text-anchor="start">Sızıntı önlemi: gelecek adımlar özellik değildir; eğitim istatistikleri görevin kendi ailesini dışarıda bırakır.</text>
+  </g>
+</svg>

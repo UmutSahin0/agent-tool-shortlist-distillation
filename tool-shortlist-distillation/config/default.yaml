@@ -1,0 +1,40 @@
+# Experiment configuration.
+llm:
+  backend: anthropic            # anthropic | local-hf
+  model: claude-haiku-5-5
+  max_tokens: 300
+  effort: low
+  disable_thinking: true
+  # USD per million tokens (Claude Haiku 5.5, prompts <= 100K tokens; checked 2026-10-06).
+  price_input: 0.10
+  price_output: 0.50
+  price_cache_write: 0.125      # 1.25x input
+  price_cache_read: 0.01        # 0.1x input
+
+local_llm:                      # original spec; used only with llm.backend=local-hf
+  primary: Qwen/Qwen3-4B
+  fallback: Qwen/Qwen3-1.7B
+  max_new_tokens: 96
+  max_input_tokens: 4096
+  allow_cpu_model: false
+
+embedder: intfloat/multilingual-e5-small
+max_tool_steps: 8
+fixed_k: 9
+max_miss_rate: 0.02
+min_llm_successes: 80
+warmup_tasks: 3
+latency:
+  warmup: 20
+  repeats: 500
+
+modes:
+  smoke: {n_train: 20, n_val: 50, n_test: 10}
+  small: {n_train: 60, n_val: 50, n_test: 20}
+  full:  {n_train: 200, n_val: 50, n_test: 50}
+
+# A_native / D_cb_top9_native use the API's native tool calling (tools=...) instead of
+# the JSON-in-text protocol. History is given as text in both, so only the
+# tool-call mechanism differs.
+arms: [A_full, A_full_cached, A_native, B_bm25_top9, C_e5_top9, D_cb_top9, D_cb_top9_native,
+       E_cb_adaptive, F_cb_top1_fallback]

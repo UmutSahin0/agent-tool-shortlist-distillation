@@ -1,0 +1,6 @@
+.env
+.venv/
+__pycache__/
+results/*/
+!results/.gitkeep
+medium_article.md

@@ -1,0 +1,92 @@
+[12:41:37] loading embedder intfloat/multilingual-e5-small (CPU)
+[12:41:58] re-running arms: ['A_native', 'D_cb_top9_native[oracle]', 'D_cb_top9_native[llm]']
+[12:42:10]   warm-up done (3 tasks)
+[12:44:13]   arm A_native: 10/20 success (123s)
+[12:46:20]   arm D_cb_top9_native[oracle]: 13/20 success (127s)
+[12:48:42]   arm D_cb_top9_native[llm]: 12/20 success (141s)
+# Tool shortlist distillation - report (small)
+
+## Setup
+
+- LLM: anthropic / claude-haiku-5-5 (thinking=disabled, effort=low)
+- GPU present: NVIDIA GeForce RTX 5070 Ti Laptop GPU - **not used** (remote LLM; CatBoost and e5 on CPU). Peak VRAM: n/a.
+- Peak process RAM: 1020.8 MB; RAM total 31.7 GB
+- Tasks: train 60, val 50, test 20
+- Schema token counting: count_tokens API (exact)
+- Energy per task: null (no reliable counter)
+
+> Arms ['A_native', 'D_cb_top9_native[oracle]', 'D_cb_top9_native[llm]'] re-run after fixing native protocol (plain-text end_turn = finish).
+
+## Trace collection
+
+- LLM successful training trajectories: **55 / 60** (failed: 5)
+- Variant `oracle`: 60 trajectories, rows 3105, pos:neg 1:21.50; calibration = sigmoid (better Brier and ECE)
+- Variant `llm`: 55 trajectories, rows 2695, pos:neg 1:21.46; calibration = sigmoid (better Brier and ECE)
+
+## Offline retrieval (test, gold prefixes)
+
+| method | R@3 | R@5 | R@9 | MRR | P@R | top-1 | ECE top-1 raw | ECE top-1 cal | adaptive mean k | adaptive miss | top-1 direct rate | direct miss |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| bm25 | 65.0% | 75.0% | 87.5% | 0.549 | 0.458 | 37.5% | n/a | n/a | n/a | n/a | n/a | n/a |
+| e5 | 27.5% | 37.5% | 55.0% | 0.290 | 0.217 | 17.5% | n/a | n/a | n/a | n/a | n/a | n/a |
+| catboost[oracle] | 90.0% | 97.5% | 97.5% | 0.802 | 0.625 | 67.5% | 0.278 | 0.206 | 8.50 | 2.5% | 35.0% | 2.5% |
+| catboost[llm] | 90.0% | 95.0% | 97.5% | 0.762 | 0.533 | 60.0% | 0.287 | 0.226 | 13.03 | 0.0% | 30.0% | 2.5% |
+
+## LLM as the tool chooser (same test decision points, full catalog)
+
+| method | tool top-1 | action accuracy (tool+args) | parse fail | p50 / p95 ms | input tok/decision | $ / decision |
+|---|---|---|---|---|---|---|
+| llm_json[full catalog] | 100.0% | 87.5% | 0.0% | 1068 / 1671 | 6086 | 0.000649 |
+| llm_native[full catalog] | 97.5% | 82.5% | 2.5% | 1032 / 1674 | 10123 | 0.001095 |
+| catboost[oracle] (CPU, no args) | 67.5% | n/a (does not produce arguments) | 0% | 3.00 / 3.74 | 0 | 0 |
+| catboost[llm] (CPU, no args) | 60.0% | n/a (does not produce arguments) | 0% | 2.87 / 3.47 | 0 | 0 |
+
+## Shortlisting latency (CPU)
+
+| method | p50 ms | p95 ms | n |
+|---|---|---|---|
+| catboost[oracle] | 3.00 | 3.74 | 500 |
+| catboost[llm] | 2.87 | 3.47 | 500 |
+| bm25 | 0.00 | 0.01 | 500 |
+| e5 | 0.01 | 0.01 | 500 |
+| e5_query_encode_cold | 21.16 | 23.22 | 100 |
+
+## End-to-end agent (test tasks)
+
+| arm | success | steps | shortlist size | schema tok/call | input tok/call | cost $ | $/success | LLM p50/p95 ms | shortlist p95 ms | task time s | parse err | invalid tool | fallback |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A_full | 75.0% | 2.10 | 54.0 | 5739 | 6119 | 0.0403 | 0.00269 | 1032/1413 | 0.00 | 3.35 | 0.0% | 0.0% | n/a |
+| A_full_cached | 75.0% | 2.10 | 54.0 | 5739 | 6119 | 0.0077 | 0.00051 | 1025/1397 | 0.00 | 3.35 | 0.0% | 0.0% | n/a |
+| A_native | 50.0% | 2.00 | 54.0 | 5739 | 6669 | 0.0703 | 0.00703 | 1183/2010 | 0.00 | 6.15 | 60.0% | 0.0% | n/a |
+| B_bm25_top9 | 60.0% | 1.75 | 9.0 | 943 | 1310 | 0.0093 | 0.00078 | 1031/1880 | 0.08 | 3.21 | 0.0% | 1.8% | n/a |
+| C_e5_top9 | 35.0% | 2.45 | 9.0 | 893 | 1269 | 0.0113 | 0.00162 | 1091/1765 | 0.08 | 4.03 | 0.0% | 8.8% | n/a |
+| D_cb_top9[oracle] | 75.0% | 2.00 | 9.0 | 890 | 1266 | 0.0099 | 0.00066 | 983/1374 | 4.13 | 3.19 | 0.0% | 0.0% | n/a |
+| E_cb_adaptive[oracle] | 80.0% | 1.90 | 11.2 | 1155 | 1535 | 0.0111 | 0.00069 | 1083/2005 | 3.94 | 3.59 | 0.0% | 0.0% | 6.9% |
+| F_cb_top1_fallback[oracle] | 75.0% | 2.20 | 40.8 | 4332 | 4714 | 0.0326 | 0.00217 | 1047/2077 | 4.80 | 3.70 | 0.0% | 0.0% | 75.0% |
+| D_cb_top9_native[oracle] | 65.0% | 2.00 | 9.0 | 890 | 1543 | 0.0203 | 0.00156 | 1174/2238 | 243.99 | 6.36 | 50.0% | 0.0% | n/a |
+| D_cb_top9[llm] | 80.0% | 2.00 | 9.0 | 887 | 1268 | 0.0100 | 0.00063 | 1016/1485 | 7.51 | 3.29 | 0.0% | 0.0% | n/a |
+| E_cb_adaptive[llm] | 85.0% | 2.00 | 17.2 | 1784 | 2163 | 0.0153 | 0.00090 | 978/1261 | 7.07 | 3.01 | 0.0% | 0.0% | 18.3% |
+| F_cb_top1_fallback[llm] | 75.0% | 1.95 | 42.3 | 4499 | 4879 | 0.0310 | 0.00207 | 1023/1654 | 7.17 | 3.26 | 0.0% | 0.0% | 78.0% |
+| D_cb_top9_native[llm] | 60.0% | 1.90 | 9.0 | 885 | 1540 | 0.0213 | 0.00178 | 1246/2512 | 293.98 | 7.06 | 58.6% | 0.0% | n/a |
+
+Note: `A_full_cached` caches the static full-catalog system prompt (Anthropic prompt caching). Shortlist arms change the tool list every step and cannot reuse that cache.
+
+## Acceptance criteria
+
+| criterion | value | threshold | status |
+|---|---|---|---|
+| CatBoost Recall@9 (offline test) | 97.5% | >= 95% | **PASS** |
+| D (CatBoost top-9) success vs A (full catalog) | 75.0% vs 75.0% | gap <= 3 pp | **PASS** |
+| Tool-schema prompt token reduction (D vs A) | 84.5% | >= 50% | **PASS** |
+| CatBoost shortlisting p95 latency | 3.74 ms | < 50 ms | **PASS** |
+| Adaptive policy mean shortlist size | offline 8.50 / e2e 11.21 | < 9 | **FAIL** |
+| ECE after calibration (test, top-1 confidence) | 0.206 | <= 0.10 | **FAIL** |
+| F (top-1 + fallback) success vs A | 75.0% vs 75.0% | gap <= 2 pp | **PASS** |
+| No train/test template leakage | shared families=[] | 0 shared families | **PASS** |
+
+## Verdict
+
+Experiment **did not pass**. Failed: Adaptive policy mean shortlist size; ECE after calibration (test, top-1 confidence).
+
+Highest end-to-end success: `E_cb_adaptive[llm]` (85.0%, $0.0153). Compare against A_full before replacing the full catalog; with only 20 test tasks, 1 task = 5.0 pp.
+

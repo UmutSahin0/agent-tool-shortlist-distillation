@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="runtime-title runtime-desc">
+  <title id="runtime-title">54 araçtan 9 araçlık kısa listeye</title>
+  <desc id="runtime-desc">Her adımda talimat, önceki araçlar ve elde edilen bilgilerden 26 özellik çıkarılır. CatBoost 54 adayı puanlar; kalibrasyondan sonra ilk 9 araç LLM'e sunulur. LLM aracı ve argümanları seçer. Araç sonucu bir sonraki adımın bağlamını günceller.</desc>
+  <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#9baac0" stroke-width="2" stroke-linejoin="round"/></marker></defs>
+  <rect width="1200" height="440" rx="24" fill="#f5f7fb"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="40" y="43" font-size="15" font-weight="700" fill="#245ad7" text-anchor="start">01 / ÇALIŞMA ANI</text>
+    <text x="40" y="89" font-size="32" font-weight="700" fill="#172b4d" text-anchor="start">54 araçtan 9 araçlık kısa listeye</text>
+    <text x="40" y="123" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Her agent adımında aynı akış; son kararı ve argümanları LLM üretir.</text>
+    <path d="M285 233 H323" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M565 233 H603" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M845 233 H883" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="40" y="164" width="245" height="155" rx="16" fill="#eef4ff" stroke="#d9e1ed"/>
+    <rect x="58" y="183" width="5" height="26" rx="2" fill="#245ad7" stroke="#245ad7"/>
+    <text x="76" y="205" font-size="23" font-weight="700" fill="#245ad7" text-anchor="start">Adım bağlamı</text>
+    <text x="62" y="242" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Kullanıcı talimatı</text>
+    <text x="62" y="271" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Önceki araç çağrıları</text>
+    <text x="62" y="300" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Elde edilen bilgiler</text>
+    <rect x="325" y="164" width="240" height="155" rx="16" fill="#e9f8f7" stroke="#d9e1ed"/>
+    <rect x="343" y="183" width="5" height="26" rx="2" fill="#087f8c" stroke="#087f8c"/>
+    <text x="361" y="205" font-size="22" font-weight="700" fill="#087f8c" text-anchor="start">Özellik çıkarımı</text>
+    <text x="347" y="242" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">54 aday araç</text>
+    <text x="347" y="271" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Her aday için 26 özellik</text>
+    <text x="347" y="300" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Metin + adım bağlamı</text>
+    <rect x="605" y="164" width="240" height="155" rx="16" fill="#f3edff" stroke="#d9e1ed"/>
+    <rect x="623" y="183" width="5" height="26" rx="2" fill="#7044c6" stroke="#7044c6"/>
+    <text x="641" y="205" font-size="23" font-weight="700" fill="#7044c6" text-anchor="start">CatBoost</text>
+    <text x="627" y="242" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Skor + kalibrasyon</text>
+    <text x="627" y="271" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Araçları sırala</text>
+    <text x="627" y="300" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">İlk 9 aracı seç</text>
+    <rect x="885" y="164" width="275" height="155" rx="16" fill="#fff6e5" stroke="#d9e1ed"/>
+    <rect x="903" y="183" width="5" height="26" rx="2" fill="#9c5c0b" stroke="#9c5c0b"/>
+    <text x="921" y="205" font-size="22" font-weight="700" fill="#9c5c0b" text-anchor="start">LLM + araç çağrısı</text>
+    <text x="907" y="242" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">9 araç tanımını oku</text>
+    <text x="907" y="271" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Araç + argüman üret</text>
+    <text x="907" y="300" font-size="20" font-weight="400" fill="#52647b" text-anchor="start">Simülatörde çalıştır</text>
+    <path d="M1022 319 V374 H162 V321" fill="none" stroke="#9baac0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="327" y="354" width="548" height="39" rx="8" fill="#f5f7fb" stroke="#f5f7fb"/>
+    <text x="601" y="380" font-size="20" font-weight="500" fill="#52647b" text-anchor="middle">Araç sonucu: geçmişi ve bilgileri güncelle</text>
+  </g>
+</svg>

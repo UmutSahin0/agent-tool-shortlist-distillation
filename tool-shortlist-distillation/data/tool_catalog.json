@@ -1,0 +1,1683 @@
+[
+  {
+    "name": "search_products",
+    "description": "Search the product catalog by keyword (ürün ara). Returns product ids, names and prices.",
+    "domain": "ecommerce",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "keyword"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "required_args": [
+      "query"
+    ],
+    "preconditions": [],
+    "produces": [
+      "product"
+    ],
+    "next_tools": [
+      "place_order"
+    ],
+    "informational": false
+  },
+  {
+    "name": "get_order",
+    "description": "Load an order by order id (sipariş getir). The order's customer must have been verified with find_customer first.",
+    "domain": "ecommerce",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "order id"
+        }
+      },
+      "required": [
+        "order_id"
+      ]
+    },
+    "required_args": [
+      "order_id"
+    ],
+    "preconditions": [
+      "customer"
+    ],
+    "produces": [
+      "order"
+    ],
+    "next_tools": [
+      "cancel_order",
+      "track_shipment",
+      "issue_refund",
+      "change_shipping_address"
+    ],
+    "informational": false
+  },
+  {
+    "name": "cancel_order",
+    "description": "Cancel an undelivered order (sipariş iptal). Order must be loaded with get_order first.",
+    "domain": "ecommerce",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "order id"
+        }
+      },
+      "required": [
+        "order_id"
+      ]
+    },
+    "required_args": [
+      "order_id"
+    ],
+    "preconditions": [
+      "order"
+    ],
+    "produces": [],
+    "next_tools": [
+      "issue_refund",
+      "send_email"
+    ],
+    "informational": false
+  },
+  {
+    "name": "issue_refund",
+    "description": "Refund the payment of a cancelled order (ücret iadesi). Order must be loaded with get_order first.",
+    "domain": "ecommerce",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "order id"
+        }
+      },
+      "required": [
+        "order_id"
+      ]
+    },
+    "required_args": [
+      "order_id"
+    ],
+    "preconditions": [
+      "order"
+    ],
+    "produces": [],
+    "next_tools": [
+      "send_email"
+    ],
+    "informational": false
+  },
+  {
+    "name": "track_shipment",
+    "description": "Get shipment / cargo status and ETA of a loaded order (kargo takip).",
+    "domain": "ecommerce",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "order id"
+        }
+      },
+      "required": [
+        "order_id"
+      ]
+    },
+    "required_args": [
+      "order_id"
+    ],
+    "preconditions": [
+      "order"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": true
+  },
+  {
+    "name": "place_order",
+    "description": "Place a new order for a verified customer (sipariş ver). Product must be found with search_products.",
+    "domain": "ecommerce",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "customer_id": {
+          "type": "string",
+          "description": "customer id"
+        },
+        "product_id": {
+          "type": "string",
+          "description": "product id"
+        },
+        "quantity": {
+          "type": "number",
+          "description": "quantity"
+        }
+      },
+      "required": [
+        "customer_id",
+        "product_id",
+        "quantity"
+      ]
+    },
+    "required_args": [
+      "customer_id",
+      "product_id",
+      "quantity"
+    ],
+    "preconditions": [
+      "customer",
+      "product"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": false
+  },
+  {
+    "name": "change_shipping_address",
+    "description": "Change the delivery address of a loaded order that is still processing (teslimat adresi değiştir).",
+    "domain": "ecommerce",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "order id"
+        },
+        "address": {
+          "type": "string",
+          "description": "new address"
+        }
+      },
+      "required": [
+        "order_id",
+        "address"
+      ]
+    },
+    "required_args": [
+      "order_id",
+      "address"
+    ],
+    "preconditions": [
+      "order"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": false
+  },
+  {
+    "name": "find_customer",
+    "description": "Find and verify a customer by e-mail address (müşteri bul). Returns customer id.",
+    "domain": "account",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "customer e-mail"
+        }
+      },
+      "required": [
+        "email"
+      ]
+    },
+    "required_args": [
+      "email"
+    ],
+    "preconditions": [],
+    "produces": [
+      "customer"
+    ],
+    "next_tools": [
+      "get_order",
+      "get_customer_profile",
+      "place_order"
+    ],
+    "informational": false
+  },
+  {
+    "name": "get_customer_profile",
+    "description": "Load the full profile of a verified customer (müşteri profili): name, points, status.",
+    "domain": "account",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "customer_id": {
+          "type": "string",
+          "description": "customer id"
+        }
+      },
+      "required": [
+        "customer_id"
+      ]
+    },
+    "required_args": [
+      "customer_id"
+    ],
+    "preconditions": [
+      "customer"
+    ],
+    "produces": [
+      "profile"
+    ],
+    "next_tools": [
+      "update_email",
+      "reset_password",
+      "add_loyalty_points",
+      "close_account"
+    ],
+    "informational": true
+  },
+  {
+    "name": "update_email",
+    "description": "Change a customer's e-mail address (e-posta adresini güncelle). Profile must be loaded.",
+    "domain": "account",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "customer_id": {
+          "type": "string",
+          "description": "customer id"
+        },
+        "new_email": {
+          "type": "string",
+          "description": "new e-mail"
+        }
+      },
+      "required": [
+        "customer_id",
+        "new_email"
+      ]
+    },
+    "required_args": [
+      "customer_id",
+      "new_email"
+    ],
+    "preconditions": [
+      "profile"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": false
+  },
+  {
+    "name": "reset_password",
+    "description": "Reset a customer's password and send a reset link (şifre sıfırla). Profile must be loaded.",
+    "domain": "account",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "customer_id": {
+          "type": "string",
+          "description": "customer id"
+        }
+      },
+      "required": [
+        "customer_id"
+      ]
+    },
+    "required_args": [
+      "customer_id"
+    ],
+    "preconditions": [
+      "profile"
+    ],
+    "produces": [],
+    "next_tools": [
+      "send_email"
+    ],
+    "informational": false
+  },
+  {
+    "name": "add_loyalty_points",
+    "description": "Add loyalty / bonus points to a customer account (sadakat puanı ekle). Profile must be loaded.",
+    "domain": "account",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "customer_id": {
+          "type": "string",
+          "description": "customer id"
+        },
+        "points": {
+          "type": "number",
+          "description": "points to add"
+        }
+      },
+      "required": [
+        "customer_id",
+        "points"
+      ]
+    },
+    "required_args": [
+      "customer_id",
+      "points"
+    ],
+    "preconditions": [
+      "profile"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": false
+  },
+  {
+    "name": "close_account",
+    "description": "Permanently close a customer account (hesabı kapat). Profile must be loaded.",
+    "domain": "account",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "customer_id": {
+          "type": "string",
+          "description": "customer id"
+        }
+      },
+      "required": [
+        "customer_id"
+      ]
+    },
+    "required_args": [
+      "customer_id"
+    ],
+    "preconditions": [
+      "profile"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": false
+  },
+  {
+    "name": "search_email",
+    "description": "Search the mailbox by sender or subject keyword (e-posta ara). Returns e-mail ids.",
+    "domain": "email",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "sender or subject keyword"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "required_args": [
+      "query"
+    ],
+    "preconditions": [],
+    "produces": [
+      "email"
+    ],
+    "next_tools": [
+      "read_email",
+      "reply_email",
+      "delete_email",
+      "forward_email"
+    ],
+    "informational": false
+  },
+  {
+    "name": "read_email",
+    "description": "Read the full body of an e-mail found with search_email (e-postayı oku).",
+    "domain": "email",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "email_id": {
+          "type": "string",
+          "description": "e-mail id"
+        }
+      },
+      "required": [
+        "email_id"
+      ]
+    },
+    "required_args": [
+      "email_id"
+    ],
+    "preconditions": [
+      "email"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": true
+  },
+  {
+    "name": "send_email",
+    "description": "Send a new e-mail (e-posta gönder).",
+    "domain": "email",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "to": {
+          "type": "string",
+          "description": "recipient address"
+        },
+        "subject": {
+          "type": "string",
+          "description": "subject"
+        },
+        "body": {
+          "type": "string",
+          "description": "body"
+        }
+      },
+      "required": [
+        "to",
+        "subject",
+        "body"
+      ]
+    },
+    "required_args": [
+      "to",
+      "subject",
+      "body"
+    ],
+    "preconditions": [],
+    "produces": [],
+    "next_tools": [],
+    "informational": false
+  },
+  {
+    "name": "reply_email",
+    "description": "Reply to the sender of an e-mail found with search_email (yanıtla).",
+    "domain": "email",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "email_id": {
+          "type": "string",
+          "description": "e-mail id"
+        },
+        "body": {
+          "type": "string",
+          "description": "reply text"
+        }
+      },
+      "required": [
+        "email_id",
+        "body"
+      ]
+    },
+    "required_args": [
+      "email_id",
+      "body"
+    ],
+    "preconditions": [
+      "email"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": false
+  },
+  {
+    "name": "delete_email",
+    "description": "Move an e-mail found with search_email to trash (e-postayı sil).",
+    "domain": "email",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "email_id": {
+          "type": "string",
+          "description": "e-mail id"
+        }
+      },
+      "required": [
+        "email_id"
+      ]
+    },
+    "required_args": [
+      "email_id"
+    ],
+    "preconditions": [
+      "email"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": false
+  },
+  {
+    "name": "forward_email",
+    "description": "Forward an e-mail found with search_email to another address (ilet).",
+    "domain": "email",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "email_id": {
+          "type": "string",
+          "description": "e-mail id"
+        },
+        "to": {
+          "type": "string",
+          "description": "recipient address"
+        }
+      },
+      "required": [
+        "email_id",
+        "to"
+      ]
+    },
+    "required_args": [
+      "email_id",
+      "to"
+    ],
+    "preconditions": [
+      "email"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": false
+  },
+  {
+    "name": "list_events",
+    "description": "List calendar events on a date YYYY-MM-DD (etkinlikleri listele). Returns event ids.",
+    "domain": "calendar",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        }
+      },
+      "required": [
+        "date"
+      ]
+    },
+    "required_args": [
+      "date"
+    ],
+    "preconditions": [],
+    "produces": [
+      "event"
+    ],
+    "next_tools": [
+      "cancel_event",
+      "reschedule_event",
+      "invite_attendee"
+    ],
+    "informational": true
+  },
+  {
+    "name": "create_calendar_event",
+    "description": "Create a calendar event / meeting (takvim etkinliği oluştur).",
+    "domain": "calendar",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "title"
+        },
+        "date": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "time": {
+          "type": "string",
+          "description": "HH:MM"
+        }
+      },
+      "required": [
+        "title",
+        "date",
+        "time"
+      ]
+    },
+    "required_args": [
+      "title",
+      "date",
+      "time"
+    ],
+    "preconditions": [],
+    "produces": [
+      "event"
+    ],
+    "next_tools": [
+      "invite_attendee"
+    ],
+    "informational": false
+  },
+  {
+    "name": "cancel_event",
+    "description": "Cancel a calendar event found with list_events (etkinliği iptal et).",
+    "domain": "calendar",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "description": "event id"
+        }
+      },
+      "required": [
+        "event_id"
+      ]
+    },
+    "required_args": [
+      "event_id"
+    ],
+    "preconditions": [
+      "event"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": false
+  },
+  {
+    "name": "reschedule_event",
+    "description": "Move a calendar event found with list_events to a new date/time (ertele).",
+    "domain": "calendar",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "description": "event id"
+        },
+        "date": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "time": {
+          "type": "string",
+          "description": "HH:MM"
+        }
+      },
+      "required": [
+        "event_id",
+        "date",
+        "time"
+      ]
+    },
+    "required_args": [
+      "event_id",
+      "date",
+      "time"
+    ],
+    "preconditions": [
+      "event"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": false
+  },
+  {
+    "name": "invite_attendee",
+    "description": "Invite a person by e-mail to a calendar event (katılımcı davet et).",
+    "domain": "calendar",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "description": "event id"
+        },
+        "email": {
+          "type": "string",
+          "description": "attendee e-mail"
+        }
+      },
+      "required": [
+        "event_id",
+        "email"
+      ]
+    },
+    "required_args": [
+      "event_id",
+      "email"
+    ],
+    "preconditions": [
+      "event"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": false
+  },
+  {
+    "name": "search_files",
+    "description": "Search files by name keyword (dosya ara). Returns matching paths.",
+    "domain": "files",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "file name keyword"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "required_args": [
+      "query"
+    ],
+    "preconditions": [],
+    "produces": [
+      "file"
+    ],
+    "next_tools": [
+      "read_file",
+      "move_file",
+      "delete_file",
+      "share_file"
+    ],
+    "informational": false
+  },
+  {
+    "name": "read_file",
+    "description": "Read the content of a file found with search_files (dosyayı oku).",
+    "domain": "files",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "file path"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    },
+    "required_args": [
+      "path"
+    ],
+    "preconditions": [
+      "file"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": true
+  },
+  {
+    "name": "move_file",
+    "description": "Move a file found with search_files into an existing folder (dosya taşı).",
+    "domain": "files",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "file path"
+        },
+        "dest_folder": {
+          "type": "string",
+          "description": "destination folder"
+        }
+      },
+      "required": [
+        "path",
+        "dest_folder"
+      ]
+    },
+    "required_args": [
+      "path",
+      "dest_folder"
+    ],
+    "preconditions": [
+      "file"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": false
+  },
+  {
+    "name": "delete_file",
+    "description": "Delete a file found with search_files (dosya sil).",
+    "domain": "files",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "file path"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    },
+    "required_args": [
+      "path"
+    ],
+    "preconditions": [
+      "file"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": false
+  },
+  {
+    "name": "create_folder",
+    "description": "Create a new folder (klasör oluştur).",
+    "domain": "files",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "folder path"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    },
+    "required_args": [
+      "path"
+    ],
+    "preconditions": [],
+    "produces": [],
+    "next_tools": [
+      "move_file"
+    ],
+    "informational": false
+  },
+  {
+    "name": "share_file",
+    "description": "Share a file found with search_files with a person by e-mail (dosya paylaş).",
+    "domain": "files",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "file path"
+        },
+        "email": {
+          "type": "string",
+          "description": "e-mail"
+        }
+      },
+      "required": [
+        "path",
+        "email"
+      ]
+    },
+    "required_args": [
+      "path",
+      "email"
+    ],
+    "preconditions": [
+      "file"
+    ],
+    "produces": [],
+    "next_tools": [
+      "send_email"
+    ],
+    "informational": false
+  },
+  {
+    "name": "search_flights",
+    "description": "Search flights between two cities on a date (uçuş ara). Returns flight ids and prices.",
+    "domain": "travel",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "type": "string",
+          "description": "origin city"
+        },
+        "destination": {
+          "type": "string",
+          "description": "destination city"
+        },
+        "date": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        }
+      },
+      "required": [
+        "origin",
+        "destination",
+        "date"
+      ]
+    },
+    "required_args": [
+      "origin",
+      "destination",
+      "date"
+    ],
+    "preconditions": [],
+    "produces": [
+      "flight"
+    ],
+    "next_tools": [
+      "book_flight"
+    ],
+    "informational": true
+  },
+  {
+    "name": "book_flight",
+    "description": "Book a flight found with search_flights (uçuş rezervasyonu).",
+    "domain": "travel",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "flight_id": {
+          "type": "string",
+          "description": "flight id"
+        }
+      },
+      "required": [
+        "flight_id"
+      ]
+    },
+    "required_args": [
+      "flight_id"
+    ],
+    "preconditions": [
+      "flight"
+    ],
+    "produces": [],
+    "next_tools": [
+      "search_hotels"
+    ],
+    "informational": false
+  },
+  {
+    "name": "get_booking",
+    "description": "Load an existing travel booking by booking id (rezervasyon getir).",
+    "domain": "travel",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "booking_id": {
+          "type": "string",
+          "description": "booking id"
+        }
+      },
+      "required": [
+        "booking_id"
+      ]
+    },
+    "required_args": [
+      "booking_id"
+    ],
+    "preconditions": [],
+    "produces": [
+      "booking"
+    ],
+    "next_tools": [
+      "cancel_booking"
+    ],
+    "informational": true
+  },
+  {
+    "name": "cancel_booking",
+    "description": "Cancel a travel booking loaded with get_booking (rezervasyon iptal).",
+    "domain": "travel",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "booking_id": {
+          "type": "string",
+          "description": "booking id"
+        }
+      },
+      "required": [
+        "booking_id"
+      ]
+    },
+    "required_args": [
+      "booking_id"
+    ],
+    "preconditions": [
+      "booking"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": false
+  },
+  {
+    "name": "search_hotels",
+    "description": "Search hotels in a city for a check-in date (otel ara). Returns hotel ids and prices.",
+    "domain": "travel",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string",
+          "description": "city"
+        },
+        "date": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        }
+      },
+      "required": [
+        "city",
+        "date"
+      ]
+    },
+    "required_args": [
+      "city",
+      "date"
+    ],
+    "preconditions": [],
+    "produces": [
+      "hotel"
+    ],
+    "next_tools": [
+      "book_hotel"
+    ],
+    "informational": false
+  },
+  {
+    "name": "book_hotel",
+    "description": "Book a hotel found with search_hotels for N nights (otel rezervasyonu).",
+    "domain": "travel",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "hotel_id": {
+          "type": "string",
+          "description": "hotel id"
+        },
+        "nights": {
+          "type": "number",
+          "description": "number of nights"
+        }
+      },
+      "required": [
+        "hotel_id",
+        "nights"
+      ]
+    },
+    "required_args": [
+      "hotel_id",
+      "nights"
+    ],
+    "preconditions": [
+      "hotel"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": false
+  },
+  {
+    "name": "create_note",
+    "description": "Create a new note with title and content (not oluştur).",
+    "domain": "notes",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "title"
+        },
+        "content": {
+          "type": "string",
+          "description": "content"
+        }
+      },
+      "required": [
+        "title",
+        "content"
+      ]
+    },
+    "required_args": [
+      "title",
+      "content"
+    ],
+    "preconditions": [],
+    "produces": [
+      "note"
+    ],
+    "next_tools": [
+      "tag_note"
+    ],
+    "informational": false
+  },
+  {
+    "name": "search_notes",
+    "description": "Search notes by title keyword (not ara). Returns note ids.",
+    "domain": "notes",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "keyword"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "required_args": [
+      "query"
+    ],
+    "preconditions": [],
+    "produces": [
+      "note"
+    ],
+    "next_tools": [
+      "append_note",
+      "delete_note",
+      "tag_note"
+    ],
+    "informational": false
+  },
+  {
+    "name": "append_note",
+    "description": "Append text to an existing note (nota ekle).",
+    "domain": "notes",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "note_id": {
+          "type": "string",
+          "description": "note id"
+        },
+        "content": {
+          "type": "string",
+          "description": "text to append"
+        }
+      },
+      "required": [
+        "note_id",
+        "content"
+      ]
+    },
+    "required_args": [
+      "note_id",
+      "content"
+    ],
+    "preconditions": [
+      "note"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": false
+  },
+  {
+    "name": "delete_note",
+    "description": "Delete a note (notu sil).",
+    "domain": "notes",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "note_id": {
+          "type": "string",
+          "description": "note id"
+        }
+      },
+      "required": [
+        "note_id"
+      ]
+    },
+    "required_args": [
+      "note_id"
+    ],
+    "preconditions": [
+      "note"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": false
+  },
+  {
+    "name": "tag_note",
+    "description": "Add a tag/label to a note (etiketle).",
+    "domain": "notes",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "note_id": {
+          "type": "string",
+          "description": "note id"
+        },
+        "tag": {
+          "type": "string",
+          "description": "tag"
+        }
+      },
+      "required": [
+        "note_id",
+        "tag"
+      ]
+    },
+    "required_args": [
+      "note_id",
+      "tag"
+    ],
+    "preconditions": [
+      "note"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": false
+  },
+  {
+    "name": "search_songs",
+    "description": "Search songs by title or artist (şarkı ara). Returns song ids.",
+    "domain": "music",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "title or artist"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "required_args": [
+      "query"
+    ],
+    "preconditions": [],
+    "produces": [
+      "song"
+    ],
+    "next_tools": [
+      "play_song",
+      "add_to_playlist"
+    ],
+    "informational": false
+  },
+  {
+    "name": "play_song",
+    "description": "Start playing a song found with search_songs (şarkı çal).",
+    "domain": "music",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "song_id": {
+          "type": "string",
+          "description": "song id"
+        }
+      },
+      "required": [
+        "song_id"
+      ]
+    },
+    "required_args": [
+      "song_id"
+    ],
+    "preconditions": [
+      "song"
+    ],
+    "produces": [],
+    "next_tools": [
+      "set_volume"
+    ],
+    "informational": false
+  },
+  {
+    "name": "list_playlists",
+    "description": "List the user's playlists (çalma listelerini listele). Returns playlist ids.",
+    "domain": "music",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "required_args": [],
+    "preconditions": [],
+    "produces": [
+      "playlist"
+    ],
+    "next_tools": [
+      "add_to_playlist"
+    ],
+    "informational": false
+  },
+  {
+    "name": "create_playlist",
+    "description": "Create a new empty playlist (çalma listesi oluştur).",
+    "domain": "music",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "playlist name"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "required_args": [
+      "name"
+    ],
+    "preconditions": [],
+    "produces": [
+      "playlist"
+    ],
+    "next_tools": [
+      "add_to_playlist"
+    ],
+    "informational": false
+  },
+  {
+    "name": "add_to_playlist",
+    "description": "Add a song to a playlist (listeye şarkı ekle).",
+    "domain": "music",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "playlist_id": {
+          "type": "string",
+          "description": "playlist id"
+        },
+        "song_id": {
+          "type": "string",
+          "description": "song id"
+        }
+      },
+      "required": [
+        "playlist_id",
+        "song_id"
+      ]
+    },
+    "required_args": [
+      "playlist_id",
+      "song_id"
+    ],
+    "preconditions": [
+      "playlist",
+      "song"
+    ],
+    "produces": [],
+    "next_tools": [],
+    "informational": false
+  },
+  {
+    "name": "set_volume",
+    "description": "Set player volume 0-100 (ses seviyesi ayarla).",
+    "domain": "music",
+    "kind": "write",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "number",
+          "description": "0-100"
+        }
+      },
+      "required": [
+        "level"
+      ]
+    },
+    "required_args": [
+      "level"
+    ],
+    "preconditions": [],
+    "produces": [],
+    "next_tools": [],
+    "informational": false
+  },
+  {
+    "name": "get_weather",
+    "description": "Current weather for a city (hava durumu).",
+    "domain": "weather",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string",
+          "description": "city"
+        }
+      },
+      "required": [
+        "city"
+      ]
+    },
+    "required_args": [
+      "city"
+    ],
+    "preconditions": [],
+    "produces": [],
+    "next_tools": [],
+    "informational": true
+  },
+  {
+    "name": "get_forecast",
+    "description": "Multi-day weather forecast for a city (hava tahmini).",
+    "domain": "weather",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string",
+          "description": "city"
+        },
+        "days": {
+          "type": "number",
+          "description": "1-7"
+        }
+      },
+      "required": [
+        "city",
+        "days"
+      ]
+    },
+    "required_args": [
+      "city",
+      "days"
+    ],
+    "preconditions": [],
+    "produces": [],
+    "next_tools": [],
+    "informational": true
+  },
+  {
+    "name": "get_air_quality",
+    "description": "Air quality index of a city (hava kalitesi).",
+    "domain": "weather",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string",
+          "description": "city"
+        }
+      },
+      "required": [
+        "city"
+      ]
+    },
+    "required_args": [
+      "city"
+    ],
+    "preconditions": [],
+    "produces": [],
+    "next_tools": [],
+    "informational": true
+  },
+  {
+    "name": "calculate",
+    "description": "Evaluate an arithmetic expression (hesap makinesi).",
+    "domain": "calculator",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "expression": {
+          "type": "string",
+          "description": "e.g. 12*7+3"
+        }
+      },
+      "required": [
+        "expression"
+      ]
+    },
+    "required_args": [
+      "expression"
+    ],
+    "preconditions": [],
+    "produces": [],
+    "next_tools": [],
+    "informational": true
+  },
+  {
+    "name": "convert_currency",
+    "description": "Convert an amount between currencies TRY, USD, EUR, GBP (döviz çevir).",
+    "domain": "calculator",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number",
+          "description": "amount"
+        },
+        "from_currency": {
+          "type": "string",
+          "description": "e.g. USD"
+        },
+        "to_currency": {
+          "type": "string",
+          "description": "e.g. TRY"
+        }
+      },
+      "required": [
+        "amount",
+        "from_currency",
+        "to_currency"
+      ]
+    },
+    "required_args": [
+      "amount",
+      "from_currency",
+      "to_currency"
+    ],
+    "preconditions": [],
+    "produces": [],
+    "next_tools": [],
+    "informational": true
+  },
+  {
+    "name": "convert_units",
+    "description": "Convert between units km/mile, kg/lb, m/ft, l/gal, c/f (birim çevir).",
+    "domain": "calculator",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "description": "value"
+        },
+        "from_unit": {
+          "type": "string",
+          "description": "unit"
+        },
+        "to_unit": {
+          "type": "string",
+          "description": "unit"
+        }
+      },
+      "required": [
+        "value",
+        "from_unit",
+        "to_unit"
+      ]
+    },
+    "required_args": [
+      "value",
+      "from_unit",
+      "to_unit"
+    ],
+    "preconditions": [],
+    "produces": [],
+    "next_tools": [],
+    "informational": true
+  },
+  {
+    "name": "percentage",
+    "description": "Compute percent of a value (yüzde hesapla), e.g. 18 percent of 250.",
+    "domain": "calculator",
+    "kind": "read",
+    "args_schema": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "description": "base value"
+        },
+        "percent": {
+          "type": "number",
+          "description": "percent"
+        }
+      },
+      "required": [
+        "value",
+        "percent"
+      ]
+    },
+    "required_args": [
+      "value",
+      "percent"
+    ],
+    "preconditions": [],
+    "produces": [],
+    "next_tools": [],
+    "informational": true
+  }
+]

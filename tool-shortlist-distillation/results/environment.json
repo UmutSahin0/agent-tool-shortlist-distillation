@@ -1,0 +1,52 @@
+{
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "machine": "AMD64",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "cpu_count_logical": 32,
+  "ram_total_gb": 31.7,
+  "ram_available_gb": 6.4,
+  "gpus": [
+    {
+      "name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+      "compute_capability": "12.0",
+      "driver": "581.80",
+      "total_mib": 12227,
+      "used_mib": 9346,
+      "free_mib": 2511,
+      "driver_cuda_version": "13.0"
+    }
+  ],
+  "packages": {
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.1",
+    "accelerate": null,
+    "bitsandbytes": null,
+    "catboost": "1.2.8",
+    "sentence-transformers": "5.1.1",
+    "scikit-learn": "1.7.2",
+    "rank-bm25": "0.2.2",
+    "pydantic": "2.11.9",
+    "pytest": "8.4.2",
+    "anthropic": "2.6.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1"
+  },
+  "llm": {
+    "backend": "anthropic",
+    "model": "claude-haiku-5-5",
+    "max_tokens": 300,
+    "effort": "low",
+    "thinking": "disabled",
+    "native_thinking": "adaptive",
+    "native_effort": "medium",
+    "sdk_version": "2.6.0"
+  },
+  "catboost_device": "CPU",
+  "embedder_device": "CPU",
+  "notes": [
+    "Windows native: bitsandbytes/local-GPU path untested here; WSL2/Linux preferred."
+  ],
+  "torch_cuda_build": null,
+  "torch_cuda_available": false
+}
