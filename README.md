@@ -16,9 +16,9 @@ Yazar: **Umut Şahin**
 
 - **Doğru aracı ilk 9'da tutma oranı (Recall@9):** CatBoost %99, BM25 %89, e5 embedding %56.
 - **BM25'in kaçırdığı yerde CatBoost yakaladı.** Test setinde BM25'in ilk 9'a bile sokamadığı 11 doğru aracın 11'ini de CatBoost ilk 9'a soktu.
-- **Başarı korundu, tokenlar azaldı.** Claude Haiku 5.5 ile tam katalogda başarı %75, CatBoost kısa listesiyle %75–85. Araç tanımı tokenları %84,5 azaldı. 20 görevle bu başarı farkı istatistiksel olarak anlamlı değil.
+- **Tokenlar azaldı, başarıda düşüş gözlenmedi.** Claude Haiku 5.5 ile tam katalogda başarı %75, CatBoost kısa listesiyle %75–85. Araç tanımı tokenları %84,5 azaldı. Başarı farkı istatistiksel olarak anlamlı değil; 20 görev, başarının korunduğunu kanıtlamaya da yetmez.
 - **CatBoost hızlı:** 54 aracı sıralamak p95 3,7 ms sürüyor. Bir LLM çağrısı ~1 saniye.
-- **Lokal küçük modelde fark daha büyük:** Qwen3 4B'de görev süresi ve GPU enerjisi yaklaşık 3 kat düştü. Lokalde prefix caching ile karşılaştırma yapılmadı.
+- **Lokal küçük modelde fark daha büyük:** Qwen3 4B'de görev süresi ve GPU enerjisi yaklaşık 3 kat düştü. Süre farkı [istatistiksel olarak anlamlı](#6-hangi-sonuçlar-istatistiksel-olarak-anlamlı). Lokalde prefix caching ile karşılaştırma yapılmadı.
 - **Dürüst not:** Araç kataloğu sabitse, tam katalog + prompt caching bu deneyde kısa listeden de ucuz çıktı. Kısa listenin asıl değeri caching'in kullanılamadığı yerlerde ve lokal modellerde.
 
 ---
@@ -257,7 +257,7 @@ Uçtan uca da aynı yön görülüyor: BM25 top-9 ile başarı %60, CatBoost top
 
 **Yorum:**
 
-- CatBoost kısa listesi başarıyı korudu ve araç tokenlarını **%84,5** azalttı.
+- CatBoost kısa listesi araç tokenlarını **%84,5** azalttı. Başarıda düşüş gözlenmedi, ama 20 görev bunu kanıtlamaya yetmez.
 - Aynı 9 aracı BM25 veya e5 seçtiğinde başarı düştü. Fark listenin boyundan değil, adım bağlamını bilmekten geliyor.
 - **Prompt caching tam kataloğu en ucuz seçenek yaptı.** Katalog sabitse ilk yapılacak şey caching. Kısa liste her adımda değiştiği için aynı önbelleği kullanamıyor.
 - API'de prompt'u kısaltmak LLM'i hızlandırmadı. Bütün kollarda yanıt süresi ~1 saniye.
@@ -290,7 +290,7 @@ Karşılaştırmayı aynı çağırma biçimi içinde yapmak gerekiyor: JSON'u J
 - **4B'de kısa liste süreyi ve enerjiyi yaklaşık 3 kat düşürdü.** Lokal GPU'da uzun prompt'u işlemek belirgin zaman alıyor, kısa liste bunu kesiyor.
 - 4B, tam katalogla JSON modunda sık sık aynı çağrıyı tekrarlayıp döngüye girdi. Kısa listeyle bu azaldı.
 - 1.7B'de süre kazancı olmadı. LLM çağrısı prompt boyundan bağımsız ~2,3 sn sürdü.
-- Başarı artışları 20 görevle anlamlı değil (McNemar p = 0,06–0,50). Yön olumlu, kanıt zayıf.
+- Başarı artışları 20 görevle anlamlı değil (McNemar p = 0,06–1,00). Yön olumlu, kanıt zayıf.
 - **Eksik karşılaştırma:** Lokal tarafta prefix caching'i (vLLM veya llama.cpp KV cache) denemedim. API'de caching tam kataloğu en ucuz seçenek yapmıştı. Lokalde de 3 katlık kazancın bir kısmı caching ile elde edilebilir.
 
 ### 5. Baştan koyduğum ölçütler
@@ -307,6 +307,35 @@ Karşılaştırmayı aynı çağırma biçimi içinde yapmak gerekiyor: JSON'u J
 | Adaptif listenin ortalama boyu | < 9 | 11,2 / 17,2 | Kaldı |
 
 Kalan iki ölçüt 200 görevlik büyük koşuda tuttu: ECE 0,096, adaptif liste ortalaması 4,2. Sorun büyük olasılıkla eğitim verisinin azlığı. Bunu 200 görevle uçtan uca doğrulamadım.
+
+### 6. Hangi sonuçlar istatistiksel olarak anlamlı?
+
+| Karşılaştırma | Sonuç | Fark (%95 güven aralığı) | p | p (Holm) | Anlamlı mı? |
+|---|---|---|---|---|---|
+| Görev süresi, Qwen3 4B, CatBoost top-9 (JSON) | 52,3 → 17,2 sn | 35 sn kazanç (29–41) | < 0,001 | < 0,001 | **Evet** |
+| Görev süresi, Qwen3 4B, CatBoost adaptif (JSON) | 52,3 → 12,3 sn | 40 sn kazanç (34–46) | < 0,001 | < 0,001 | **Evet** |
+| Görev süresi, Qwen3 4B, CatBoost top-9 (native) | 24,1 → 7,5 sn | 17 sn kazanç (11–22) | < 0,001 | < 0,001 | **Evet** |
+| Görev süresi, Qwen3 1.7B, CatBoost top-9 (JSON) | 9,5 → 9,6 sn | 0,1 sn kayıp (−2,3 ile +2,0) | 0,67 | 0,67 | Hayır |
+| Başarı, Haiku, CatBoost top-9 | %75 → %80 | +5 puan (−15 ile +30) | 1,00 | 1,00 | Hayır |
+| Başarı, Haiku, CatBoost adaptif | %75 → %85 | +10 puan (0 ile +30) | 0,50 | 1,00 | Hayır |
+| Başarı, Haiku, BM25 top-9 | %75 → %60 | −15 puan (−35 ile 0) | 0,25 | 0,75 | Hayır |
+| Başarı, Haiku, e5 top-9 | %75 → %35 | −40 puan (−65 ile −15) | 0,008 | 0,031 | **Evet, daha kötü** |
+| Başarı, Qwen3 4B, CatBoost top-9 (JSON) | %40 → %65 | +25 puan (+5 ile +45) | 0,06 | 0,38 | Hayır |
+| Recall@9, CatBoost ve BM25 (100 karar noktası) | %89 → %99 | +10 puan (0 ile +21) | 0,006 | — | **Belirsiz** |
+
+*Son satır dışında referans, aynı çağırma biçimindeki tam katalog. Son satırda referans BM25.*
+
+- **Recall@9 neden belirsiz?** p küçük, ama test karar noktalarını bağımsız sayıyor. CatBoost'un BM25'e karşı kazandığı 11 kararın hepsi 10 test ailesinin 3'ünden geliyor, 7'si tek aileden (`trv_weather_flight`). Aileye göre hesaplanan aralık 0'a değiyor. Kesin konuşmak için daha fazla aile gerekiyor.
+- **"Anlamlı değil", "fark yok" demek değil.** 20 görev, 5–10 puanlık bir başarı farkını yakalamaya yetmiyor.
+- **Yöntem:** Başarı ve Recall için exact McNemar, süre için Wilcoxon signed-rank. Güven aralıkları bootstrap ile, görevler değil şablon aileleri örneklenerek hesaplandı. Holm düzeltmesi aynı soruyu soran testlere birlikte uygulandı (Haiku başarı 4, lokal başarı 6, lokal süre 6 test). Uçtan uca satırlar 20 görev ve tek koşu. Bu tablodaki testler deney bittikten sonra planlandı, baştan belirlenmiş değildi. Enerji ve maliyet için test yapmadım.
+
+Bütün karşılaştırmaları yeniden hesaplamak için `tool-shortlist-distillation` klasöründe:
+
+```bash
+uv run --extra export python scripts/significance.py
+```
+
+Script: [significance.py](tool-shortlist-distillation/scripts/significance.py), görev bazında veri: [per_task_results.csv](tool-shortlist-distillation/results/per_task_results.csv).
 
 ---
 
@@ -389,7 +418,8 @@ tool-shortlist-distillation/
 ├── scripts/
 │   ├── export_excel.py       veriyi Excel'e döker
 │   ├── make_charts.py        results/ içindeki ölçümlerden grafikleri çizer
-│   └── shortlist_demo.py     kendi cümlenizle kısa liste
+│   ├── shortlist_demo.py     kendi cümlenizle kısa liste
+│   └── significance.py       p değerleri ve güven aralıkları
 ├── src/
 │   ├── environment.py        simülasyon ortamı ve 54 araç
 │   ├── dataset.py            görev üretici
@@ -413,7 +443,7 @@ tool-shortlist-distillation/
 
 - **Inputs:** the user instruction, the tools called so far, and the fact types obtained so far (`customer`, `order`, ...). All 26 features, including BM25, e5 similarity and precondition checks, are computed internally by `FeatureExtractor`.
 - **Data:** 300 synthetic multi-step Turkish tasks from 60 template families in a deterministic simulator. Splits are by template family (200/50/50, zero overlap). CatBoost rows are (decision point × candidate tool). The positive is the tool used in a successful Claude Haiku 5.5 trace. Negatives are same-domain, BM25/e5 hard negatives plus random tools. No gold or future information is used as a feature. Calibration and thresholds use validation data only.
-- **Results:** Recall@9 is 99% for CatBoost, 89% for BM25 and 56% for e5. CatBoost put all 11 tools that BM25 missed from its top 9 into the top 9. End-to-end with Haiku, success was 75% on the full catalog and 75–85% with the CatBoost shortlist, with 84.5% fewer tool-schema tokens (not statistically significant with 20 tasks). On local Qwen3 4B, task time and GPU energy dropped about 3× (compared without local prefix caching, which I did not test). With a static catalog, full catalog + prompt caching was cheaper than shortlisting.
+- **Results:** Recall@9 is 99% for CatBoost, 89% for BM25 and 56% for e5. CatBoost put all 11 tools that BM25 missed from its top 9 into the top 9. End-to-end with Haiku, success was 75% on the full catalog and 75–85% with the CatBoost shortlist, with 84.5% fewer tool-schema tokens. The success difference is not statistically significant, and 20 tasks are too few to prove that success was preserved. The Recall@9 gain over BM25 is inconclusive: McNemar p = 0.006, but all 11 wins come from 3 of the 10 test families, and the family-level 95% CI touches 0. On local Qwen3 4B, task time and GPU energy dropped about 3×; the time saving is significant (top-9 JSON: 35 s per task, 95% CI 29–41, Wilcoxon p < 0.001). The full catalog ran without local prefix caching, which I did not test. With a static catalog, full catalog + prompt caching was cheaper than shortlisting.
 
 ---
 
